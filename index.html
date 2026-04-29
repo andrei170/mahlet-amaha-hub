@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built For Mahlet Amaha · AG1 Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0805;--bg-2:#110e0a;--surface:#1a160f;--surface-2:#221c12;--line:rgba(201,151,58,.15);--line-2:rgba(201,151,58,.3);--text:#f8f3e8;--muted:#a69885;--gold:#c9973a;--gold-2:#e2b96a;--gold-3:#f0d79a;--red:#c97a3a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(201,151,58,.025) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-30%;right:-10%;width:70%;height:80%;background:radial-gradient(circle,rgba(201,151,58,.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.container-narrow{max-width:820px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{padding:24px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,8,5,.94);backdrop-filter:blur(14px);z-index:100}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.18em;text-transform:uppercase}
+.nav-cta{padding:10px 22px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+section{padding:80px 0}
+.hero{padding:100px 0 60px;text-align:center}
+.eyebrow{display:inline-block;padding:6px 16px;background:rgba(201,151,58,.1);border:1px solid rgba(201,151,58,.3);border-radius:24px;font-size:12px;font-weight:600;color:var(--gold-2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:28px}
+h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:24px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 50%,var(--gold-2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(28px,3.8vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+.section-sub{color:var(--muted);font-size:18px;margin-bottom:48px;max-width:680px}
+h3{font-size:22px;font-weight:700;color:var(--text);margin-bottom:10px}
+h4{font-size:14px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.14em;margin:24px 0 12px;font-weight:700}
+p{color:var(--muted);font-size:17px;max-width:680px}
+.hero p{font-size:19px;margin:0 auto 40px;color:var(--muted)}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-item{text-align:center}
+.meta-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:10px}
+.meta-value{font-size:20px;color:var(--text);font-weight:700;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.prose p{margin-bottom:18px;font-size:17px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--text);font-weight:600}
+.prose blockquote{margin:24px 0;padding:20px 26px;background:rgba(201,151,58,.06);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:18px;color:var(--text);font-style:italic;line-height:1.55}
+.prose blockquote .quote-attr{display:block;margin-top:10px;font-size:13px;color:var(--gold-2);font-style:normal;letter-spacing:.05em}
+.signature{margin-top:32px;font-size:15px;color:var(--gold-2);font-style:italic}
+.gap-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}
+.gap-card{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;padding:32px;transition:.3s}
+.gap-card:hover{border-color:var(--line-2)}
+.gap-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.gap-tag.critical{background:rgba(201,122,58,.15);color:var(--red);border:1px solid rgba(201,122,58,.3)}
+.gap-tag.high{background:rgba(201,151,58,.12);color:var(--gold-2);border:1px solid rgba(201,151,58,.3)}
+.gap-card h3{margin-bottom:14px}
+.gap-card p{font-size:16px;margin-bottom:14px}
+.gap-card .fix{padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.gap-card .fix strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.1em;font-size:12px;display:block;margin-bottom:6px}
+.market-table{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.market-row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:24px 28px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:12px;align-items:start}
+.market-name{font-weight:700;color:var(--text);font-size:17px}
+.market-price{font-size:13px;color:var(--gold-2);margin-top:4px;letter-spacing:.05em}
+.market-note{font-size:15px;color:var(--muted);line-height:1.6}
+.market-callout{margin-top:24px;padding:24px 28px;background:rgba(201,151,58,.06);border:1px solid var(--line-2);border-radius:12px;font-size:16px;color:var(--text)}
+.market-callout strong{color:var(--gold-2)}
+.phase-block{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--line)}
+.phase-block:last-child{border-bottom:0}
+.phase-num{font-family:monospace;font-size:14px;color:var(--gold-2);letter-spacing:.15em;font-weight:700}
+.phase-num .month{display:block;color:var(--muted);font-size:11px;margin-top:6px;letter-spacing:.1em}
+.phase-content h3{margin-bottom:14px;font-size:24px}
+.phase-content ul{list-style:none;padding:0;margin:14px 0}
+.phase-content li{padding:6px 0 6px 22px;position:relative;color:var(--muted);font-size:16px}
+.phase-content li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;left:0;top:14px}
+.phase-content .rev-line{margin-top:18px;padding:14px 18px;background:rgba(201,151,58,.06);border-left:2px solid var(--gold);border-radius:0 8px 8px 0;font-size:15px;color:var(--text)}
+.phase-content .rev-line strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.1em;font-size:11px;display:block;margin-bottom:4px;font-weight:700}
+.rev-table{margin-top:8px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:14px;padding:32px;overflow:hidden}
+.rev-row{display:grid;grid-template-columns:1fr auto;gap:32px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rev-row:last-of-type{border-bottom:0}
+.rev-stream{color:var(--muted);font-size:16px}
+.rev-stream strong{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+.rev-amount{font-size:22px;font-weight:700;color:var(--gold-2);font-family:monospace;white-space:nowrap}
+.rev-total{margin-top:18px;padding-top:24px;border-top:2px solid var(--line-2);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline}
+.rev-total-label{font-size:14px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+.rev-total-amount{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:monospace;white-space:nowrap}
+.rev-note{margin-top:24px;padding:20px 24px;background:rgba(201,151,58,.06);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--text)}
+.rev-note strong{color:var(--gold-2)}
+.rev-caveat{margin-top:14px;padding:14px 18px;border:1px dashed var(--line-2);border-radius:8px;font-size:13px;color:var(--muted);font-family:'Inter',sans-serif}
+.rev-caveat strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.12em;font-size:11px;display:block;margin-bottom:4px}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.proof-card{padding:36px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.proof-card h3{font-size:20px;margin-bottom:6px}
+.proof-card .role{font-size:12px;color:var(--gold-2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+.proof-card p{font-size:15px;line-height:1.7}
+.offer-block{padding:48px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:18px}
+.offer-block h3{font-size:24px;margin-bottom:8px}
+.offer-block .scope-intro{color:var(--muted);font-size:16px;margin-bottom:28px}
+.scope-list{list-style:none;padding:0;margin:0}
+.scope-list li{padding:14px 0 14px 36px;position:relative;color:var(--text);font-size:16px;border-bottom:1px solid var(--line)}
+.scope-list li:last-child{border-bottom:0}
+.scope-list li::before{content:'';width:18px;height:18px;border:1.5px solid var(--gold);border-radius:50%;position:absolute;left:0;top:18px;background:rgba(201,151,58,.08)}
+.scope-list li::after{content:'';width:6px;height:10px;border-right:2px solid var(--gold-2);border-bottom:2px solid var(--gold-2);transform:rotate(45deg);position:absolute;left:6px;top:20px}
+.offer-block .price-note{margin-top:32px;padding-top:28px;border-top:1px solid var(--line-2);font-size:15px;color:var(--gold-2);text-align:center}
+.faq-item{border-bottom:1px solid var(--line);padding:0}
+.faq-q{padding:24px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:18px;font-weight:600;color:var(--text);transition:.2s}
+.faq-q:hover{color:var(--gold-2)}
+.faq-toggle{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);position:relative;flex-shrink:0;transition:.3s}
+.faq-toggle::before,.faq-toggle::after{content:'';position:absolute;background:var(--gold-2);top:50%;left:50%;transition:.3s}
+.faq-toggle::before{width:10px;height:1.5px;transform:translate(-50%,-50%)}
+.faq-toggle::after{width:1.5px;height:10px;transform:translate(-50%,-50%)}
+.faq-item.open .faq-toggle::after{opacity:0}
+.faq-a{max-height:0;overflow:hidden;transition:.4s}
+.faq-item.open .faq-a{max-height:600px;padding-bottom:24px}
+.faq-a p{font-size:16px;color:var(--muted);max-width:none}
+.cta-section{background:linear-gradient(135deg,rgba(201,151,58,.1) 0%,rgba(226,185,106,.04) 100%);border:1px solid rgba(201,151,58,.3);border-radius:24px;padding:80px 60px;text-align:center;margin:40px 0 60px}
+.cta-section h2{max-width:620px;margin:0 auto 20px}
+.cta-section p{margin:0 auto 36px;max-width:560px;font-size:17px}
+.cta-primary{display:inline-block;padding:20px 44px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(201,151,58,.3);transition:.2s}
+.cta-primary:hover{transform:translateY(-2px)}
+.cta-sign{margin-top:28px;font-size:14px;color:var(--gold-2);font-style:italic}
+.hero-cta-row{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-outline{display:inline-block;padding:18px 36px;background:transparent;color:var(--gold-2);text-decoration:none;border:1px solid var(--line-2);border-radius:12px;font-weight:600;font-size:15px;transition:.2s}
+.cta-outline:hover{border-color:var(--gold-2)}
+.footer{padding:48px 0;border-top:1px solid var(--line);text-align:center}
+.footer p{margin:0 auto;font-size:13px;color:var(--muted);letter-spacing:.05em}
+.moat-callout{margin-top:32px;padding:32px 36px;background:linear-gradient(135deg,rgba(201,151,58,.08) 0%,rgba(226,185,106,.03) 100%);border:1px solid var(--line-2);border-radius:14px}
+.moat-eyebrow{font-size:11px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.18em;font-weight:700;margin-bottom:12px}
+.moat-callout p{font-size:18px;color:var(--text);margin:0;max-width:none;line-height:1.6}
+.moat-callout p strong{color:var(--gold-2)}
+.agenda-block{padding:40px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.agenda-item{display:grid;grid-template-columns:90px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.agenda-item:last-child{border-bottom:0;padding-bottom:0}
+.agenda-item:first-child{padding-top:0}
+.agenda-time{font-family:monospace;color:var(--gold-2);font-weight:700;font-size:14px;letter-spacing:.05em;padding-top:4px}
+.agenda-content h4{font-size:16px;color:var(--text);text-transform:none;letter-spacing:0;margin:0 0 6px;font-weight:600}
+.agenda-content p{color:var(--muted);font-size:14px;margin:0;max-width:none;line-height:1.5}
+.contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.contrast-card{padding:36px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.contrast-card.current{opacity:.7}
+.contrast-card.future{border-color:var(--line-2);background:linear-gradient(180deg,rgba(201,151,58,.06) 0%,var(--bg-2) 100%)}
+.contrast-tag{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:14px;display:inline-block}
+.contrast-card.current .contrast-tag{background:rgba(166,152,133,.15);color:var(--muted);border:1px solid rgba(166,152,133,.3)}
+.contrast-card.future .contrast-tag{background:rgba(201,151,58,.15);color:var(--gold-2);border:1px solid rgba(201,151,58,.3)}
+.contrast-card h3{margin-bottom:18px;font-size:20px}
+.contrast-card ul{list-style:none;padding:0;margin:0}
+.contrast-card li{padding:8px 0 8px 22px;position:relative;color:var(--muted);font-size:15px;line-height:1.6}
+.contrast-card.current li::before{content:'';width:6px;height:6px;background:var(--muted);border-radius:50%;position:absolute;left:0;top:14px;opacity:.5}
+.contrast-card.future li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;left:0;top:14px}
+.premium-table{margin-top:24px;border-color:var(--line-2)!important;background:linear-gradient(180deg,rgba(201,151,58,.04) 0%,var(--bg-2) 100%)!important}
+.premium-eyebrow{display:inline-block;padding:5px 14px;background:rgba(201,151,58,.15);border:1px solid var(--line-2);border-radius:24px;font-size:11px;font-weight:700;color:var(--gold-2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.asset-table{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;padding:8px 32px;margin-top:8px}
+.asset-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.asset-row:last-child{border-bottom:0}
+.asset-row.asset-header{padding:24px 0 18px}
+.asset-col-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+.asset-col-label.asset-built-label{color:var(--gold-2)}
+.asset-cat{font-size:14px;color:var(--muted);font-weight:500}
+.asset-val{font-size:17px;font-weight:600}
+.asset-today{color:var(--muted);opacity:.75}
+.asset-built{color:var(--gold-2)}
+.anti-hype{margin-top:32px;padding:32px 36px;background:rgba(0,0,0,.18);border:1px dashed var(--line-2);border-radius:14px}
+.anti-hype-eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-weight:700;margin-bottom:18px}
+.anti-hype-list{list-style:none;padding:0;margin:0 0 20px}
+.anti-hype-list li{padding:6px 0 6px 26px;position:relative;color:var(--muted);font-size:15px;line-height:1.6}
+.anti-hype-list li::before{content:'×';position:absolute;left:0;top:2px;color:var(--red);font-size:20px;font-weight:700;line-height:1}
+.anti-hype p{font-size:15px;color:var(--text);margin:0;max-width:none;line-height:1.7}
+.anti-hype p strong{color:var(--gold-2)}
+.call-agenda{text-align:left;max-width:520px;margin:0 auto 32px;display:grid;gap:14px}
+.call-agenda-item{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start}
+.call-agenda-num{font-family:monospace;color:var(--gold-2);font-weight:700;font-size:14px;padding-top:2px}
+.call-agenda-text{color:var(--text);font-size:15px;line-height:1.6}
+.floating-cta{position:fixed;bottom:24px;right:24px;padding:16px 28px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 12px 40px rgba(201,151,58,.4);z-index:1000;transition:.2s}
+.floating-cta:hover{transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:translateY(0)}
+@media(max-width:768px){
+.meta-grid{grid-template-columns:1fr}
+.cta-section{padding:50px 24px}
+.market-row{grid-template-columns:1fr;gap:8px}
+.phase-block{grid-template-columns:1fr;gap:8px}
+.proof-grid{grid-template-columns:1fr}
+.offer-block{padding:32px 24px}
+.contrast-grid{grid-template-columns:1fr}
+.agenda-block{padding:28px 20px}
+.agenda-item{grid-template-columns:1fr;gap:4px}
+.moat-callout{padding:24px}
+.asset-table{padding:8px 20px}
+.asset-row{grid-template-columns:1fr;gap:6px;padding:14px 0}
+.asset-row.asset-header{display:none}
+.asset-cat{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-2)}
+.anti-hype{padding:24px}
+.floating-cta{bottom:16px;right:16px;padding:14px 22px;font-size:13px}
+section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<nav>
+<div class="container nav-inner">
+<div class="logo">AG1 Consulting</div>
+<a href="https://calendly.com/ag-copy/call-with-andrei" class="nav-cta" target="_blank">Book A Call</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<div class="eyebrow reveal">Built For Mahlet Amaha</div>
+<h1 class="reveal">Built For <em>Black Womxn Are Wealthy</em><br>AG1 Consulting</h1>
+<p class="reveal">93K Instagram. The Wealth Club at $157/mo or $1,327/yr. The strongest FIRE-specific brand for Black womxn on the internet, taught by the first-gen ER physician who walked away from medicine. The audience is real. The ladder above the Club is not yet built.</p>
+<div class="meta-grid reveal">
+<div class="meta-item"><div class="meta-label">Instagram</div><div class="meta-value">93K+</div></div>
+<div class="meta-item"><div class="meta-label">Students taught</div><div class="meta-value">100K+</div></div>
+<div class="meta-item"><div class="meta-label">Club price ceiling</div><div class="meta-value">$1,327/yr</div></div>
+<div class="meta-item"><div class="meta-label">Senior tier opportunity</div><div class="meta-value">$540K+/yr</div></div>
+</div>
+<div class="hero-cta-row reveal">
+<a href="https://andrei170.github.io/mahlet-amaha-mastermind/" target="_blank" class="cta-primary" style="padding:18px 40px;font-size:16px;border-radius:12px;box-shadow:0 12px 40px rgba(201,151,58,.3)">See The Live Demo →</a>
+<a href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" class="cta-outline">Book A Call</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow"><h2 class="reveal">Why This Page Exists</h2>
+<div class="prose reveal">
+<p>You've already done the hard part. Most operators in the FIRE and wealth-education space don't have a brand built for a specific community, a press resume that runs through Business Insider, Bloomberg, and HuffPost, and a paid product that converts without a sales team. You do.</p>
+<p>The Wealth Club sits at $157/month or $1,327/year on blackwomxnarewealthy.com/wealth-club. Direct signup, free trial available, no application gate. The Invest For Freedom masterclass funnel runs alongside it as a live launch cycle. Instagram @blackwomxnarewealthy is at 93K and growing. The podcast circuit (Yo Quiero Dinero ep. 103, The Independent Mom ep. 18, plus others) keeps warm traffic flowing in. The brand is locked in: anti-hustle, ease-led, education-first, taught by the Black womxn who walked away from medicine.</p>
+<p>So this page is not a "here's how to build a FIRE audience" pitch. You're past that.</p>
+<blockquote>"If you are like me, you probably didn't come from money."<span class="quote-attr">- blackwomxnarewealthy.com hero copy, your own words</span></blockquote>
+<p>That positioning is the moat. The pitch this page makes is that the ladder above the Club has unfilled tiers, and three specific funnel leak points are observable from outside.</p>
+<p>This page is the version that lands when the brand is already built. After studying the public surfaces (blackwomxnarewealthy.com, the /wealth-club sales page, the live masterclass funnel, the Instagram cadence, the Threads activity, the podcast circuit, the press features), three specific leak points are visible from outside. None of them are foundation-level. All three are the kind of revenue lift that compounds inside a brand already running at 93K+ IG scale with a 100K+ student claim.</p>
+<p>And here's the strategic timing. The FIRE-for-Black-womxn category is now contested by every newer voice running adjacent positioning. The window for the operator who built the strongest FIRE-specific positioning, the verifiable ER-physician-to-investor arc, and the press resume to own the senior tier above all of them is open right now. <strong>Operators with category-defining positioning get to charge a different number than operators copying the niche.</strong></p>
+<p>The build below is sized for that. Conservative numbers. Phased over four months. Built around the funnel you already run, not against it.</p>
+<div class="signature">- Andrei | AG1 Consulting</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">The Leak Points</div>
+<h2 class="reveal">Three Places The Funnel Currently Underconverts</h2>
+<p class="section-sub reveal">All publicly observable. Nothing fabricated about backend systems we can't see.</p>
+
+<div class="gap-grid">
+<div class="gap-card reveal">
+<span class="gap-tag critical">Critical</span>
+<h3>No Senior Tier Above The $1,327/Year Club</h3>
+<p>The current ladder ends at the $1,327/year Wealth Club. There's nothing positioned for the Black womxn who has been investing for 12 to 36 months, has $50K to $500K already deployed, sits 5 to 10 years from work-optional, and wants a peer room of women at the same coordinate plus direct access to you. Tiffany Aliche's Live Richer Academy graduates ascend nowhere within Tiffany's brand. Patrice Washington runs Pillar Mastery from $4K with Mastery + Momentum mastermind sitting application-only above it. Jamila Souffrant runs a 6-week FI group programme above her podcast. You run the strongest FIRE-specific brand of the four with the deepest physician-as-operator credential, and currently cap the ladder at the lowest number of any of them.</p>
+<div class="fix"><strong>The Lift</strong>The Black Wealth Architects Cohort. Quarterly intakes of 6-8 verified-deployed Club graduates and equivalents at $15K to $25K per seat. Two-day in-person intake (East Coast US, Atlanta or DC) plus 90-day implementation cohort. Application-only with a verified-deployed-capital filter. Sells warm off the existing Club roster and the press-driven warm list. Produces case studies that compound back into Club marketing and IG content.</div>
+</div>
+
+<div class="gap-card reveal">
+<span class="gap-tag critical">Critical</span>
+<h3>No Founder VSL On The /Wealth-Club Sales Page</h3>
+<p>The /wealth-club sales page is long-form text with the founder-story timeline ($100 to $905K), four named member testimonials, feature checkmarks, and direct $157/mo or $1,327/yr signup. There is no embedded video. Cold traffic from a 93K IG audience built on your face, your voice, and the medicine-exit arc lands on a long-scroll text page with no founder VSL bridging the IG voice into the buy decision. Every named peer competing for the same buyer (Tiffany Aliche, Patrice Washington, Jamila Souffrant) runs at least one front-end video asset on their flagship funnel. The Club page runs zero.</p>
+<div class="fix"><strong>The Lift</strong>A 6-10 minute founder VSL filmed in the same studio aesthetic as your IG content. Medicine-exit opening, the "$100 to $905K" arc told on camera, a Wealth Club platform walkthrough showing the lessons, workshops, and group coaching, and the natural close into Free Trial or annual signup. Lift compounds against every IG bio click, every podcast listener who searches the brand, and every cold-search visitor who lands on /wealth-club from organic.</p></div>
+</div>
+
+<div class="gap-card reveal">
+<span class="gap-tag high">High Impact</span>
+<h3>No Always-On Lead Magnet Page Outside The Masterclass Cycle</h3>
+<p>The "Your Wealth Formula" freebie only delivers inside the live Invest For Freedom masterclass. Between masterclass cycles, a cold IG follower clicking the bio has no dedicated /wealth-formula or /freebie landing page that captures email and segments by stage. The masterclass funnel and the /wealth-club sales page run parallel, with no always-on TOFU lead-capture page sitting between them. The slice of the 93K IG audience that would convert into email outside a live launch window currently bounces, or waits for the next masterclass to re-open.</p>
+<div class="fix"><strong>The Lift</strong>A dedicated blackwomxnarewealthy.com/wealth-formula landing page with a single conversion goal: email opt-in for the Wealth Formula freebie, available always-on. IG bio link routes to a clean two-link choice (masterclass when live, /wealth-formula always). Segmented email infrastructure layered behind it: stage-based intake (just-starting, currently-investing, approaching-FIRE) with each segment receiving the right indoctrination flow into either Free Trial or paid Club. Captures the slice of 93K IG followers and 100K+ student-touchpoints who would convert into email but currently land on a single-purpose live-masterclass funnel.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Market Context</div>
+<h2 class="reveal">Where Operators At Your Tier Are Already Pricing</h2>
+<p class="section-sub reveal">Four peers running flagship-to-mastermind ladders in wealth education for women and Black womxn specifically. The senior tier is established. None of them publicly own the FIRE-specific positioning, the ER-physician credential, and the anti-hustle ease-led voice that you do.</p>
+
+<div class="market-table">
+<div class="market-row reveal">
+<div>
+<div class="market-name">Tiffany Aliche (The Budgetnista)</div>
+<div class="market-price">Live Richer Academy + Get Good With Money Library, paid in full or annual</div>
+</div>
+<div class="market-note">Massive reach across platforms with a membership-site model and 30-day money-back guarantee. No public premium tier above the membership. Useful baseline: she runs at the highest reach in the category and prices the recurring tier inside the same band as your Club. The senior tier above her membership is not built either, which is the white space the category leaves open.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Patrice Washington (Redefining Wealth)</div>
+<div class="market-price">Pillar Mastery from $4,000 + Mastery + Momentum mastermind (application-only)</div>
+</div>
+<div class="market-note">Direct comp on offer architecture: paid programme from $4K with 0% Wizebank financing, plus an application-led mastermind sitting above for accomplished women. Proves the senior cohort tier converts in the wealth-education space for a smaller comparable audience. Your FIRE-specific positioning and ER-physician credential support a tier above her mastermind anchor.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Jamila Souffrant (Journey to Launch)</div>
+<div class="market-price">$650 (3 months 1-on-1) + 6-week FI group programme + mastermind</div>
+</div>
+<div class="market-note">Closest direct comp to a Mahlet cohort tier. 6-week "Map Your Path to Financial Independence" group programme is FI-specific and sits above her podcast and free content. Mastermind tier with bi-weekly live coaching, private group, unlimited email support sits above that. Different format, same architecture: the FIRE-for-Black-womxn audience already buys group and mastermind tiers when they're built.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Lauryn Williams (Worth Winning)</div>
+<div class="market-price">Fee-only CFP advisory practice for high-earners</div>
+</div>
+<div class="market-note">Different model (advisory plus planning rather than education), same demographic ceiling. Proves the high-ticket FIRE-adjacent advisory tier converts with the same buyer profile your senior tier would target. No public cohort. The cohort layer you'd run sits between her advisory practice and Patrice's mastermind on the ladder.</div>
+</div>
+</div>
+
+<div class="market-callout reveal">
+Every name above either runs a senior tier or leaves it as visible white space. $15K-$25K is achievable above Patrice's $4K Pillar Mastery anchor when the cohort is application-gated, capped at 6-8 verified-deployed-capital operators, and includes two days in person plus 90-day implementation. None of them publicly own <strong>the FIRE-specific positioning, the ER-physician-to-investor arc, the 93K IG audience, and the press resume across Business Insider, Bloomberg, and HuffPost</strong>. The Black Wealth Architects Cohort is not invented. It's the slot the market already prices, just unfilled by you.
+</div>
+
+<div class="moat-callout reveal">
+<div class="moat-eyebrow">Your Moat, In One Sentence</div>
+<p>The first-gen ER physician who walked away from medicine to teach Black womxn how to FIRE. Not "general wealth," not "general investing." <strong>The educator who built a 93K IG audience by openly rejecting hustle-and-grind FIRE forums, on a brand built around ease, education, and a verifiable physician-to-investor arc.</strong> Every newer voice teaching wealth to Black womxn is running variations of pieces of what you've already built. The senior tier above all of them is not for someone copying the niche. It's for the operator who built the category-defining positioning.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Asset Ownership</div>
+<h2 class="reveal">What Each IG-To-Club Visitor Actually Produces</h2>
+<p class="section-sub reveal">Same IG audience. Same press-driven warm list. Different number of conversion events the asset triggers downstream once the ladder is built.</p>
+
+<div class="asset-table reveal">
+<div class="asset-row asset-header">
+<div></div>
+<div class="asset-col-label">Per visitor today</div>
+<div class="asset-col-label asset-built-label">Per visitor in this build</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Email captured</div>
+<div class="asset-val asset-today">Inside live masterclass only</div>
+<div class="asset-val asset-built">Always-on /wealth-formula, segmented</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Pre-purchase video bridge</div>
+<div class="asset-val asset-today">None on /wealth-club</div>
+<div class="asset-val asset-built">6-10 min founder VSL on Club page</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Club upsell path</div>
+<div class="asset-val asset-today">Direct $157/mo or $1,327/yr signup</div>
+<div class="asset-val asset-built">Indoctrination + Free Trial + paid Club</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Senior cohort path</div>
+<div class="asset-val asset-today">None</div>
+<div class="asset-val asset-built">Black Wealth Architects Cohort live</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Post-Club continuity</div>
+<div class="asset-val asset-today">Renew Club or churn</div>
+<div class="asset-val asset-built">Cohort ascension or alumni community</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">After non-conversion</div>
+<div class="asset-val asset-today">Generic IG broadcast</div>
+<div class="asset-val asset-built">Stage-banded nurture by investor-stage</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">The System</div>
+<h2 class="reveal">Four Levers We'd Pull With You</h2>
+<p class="section-sub reveal">Optimisation and ascension, not introduction. Every lever plugs into infrastructure you already operate. Nothing here asks you to rebuild the Club, change the brand voice, or pause the masterclass cycle.</p>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 01<span class="month">Month 1</span></div>
+<div class="phase-content">
+<h3>Always-On Lead Magnet + Club VSL + Segmented Nurture</h3>
+<p style="margin-bottom:14px">First month builds the three missing pieces of the front-end funnel: the dedicated /wealth-formula always-on landing page, the 6-10 minute founder VSL on the /wealth-club sales page, and the segmented email infrastructure behind both. All three compound off audiences and traffic you already produce, no new acquisition spend yet.</p>
+<ul>
+<li>Dedicated blackwomxnarewealthy.com/wealth-formula landing page built: single conversion goal, email opt-in for the Wealth Formula freebie, available always-on outside live masterclass cycles</li>
+<li>6-10 minute founder VSL filmed and embedded on the /wealth-club sales page: medicine-exit opener, "$100 to $905K" arc, Wealth Club platform walkthrough, natural close into Free Trial or annual signup</li>
+<li>Segmented email infrastructure: stage-based intake (just-starting, currently-investing, approaching-FIRE) with each segment receiving the right indoctrination flow</li>
+<li>Cross-platform tracking layer: IG bio click-through, /wealth-formula opt-in rate, /wealth-club VSL watch rate, Free Trial activation rate, paid Club attach rate, all in one dashboard</li>
+<li>Score-banded nurture for opt-ins who don't activate Free Trial in 30 days: 8-12 emails segmented by their stated investor-stage, each tied to the right Club lesson or workshop</li>
+<li>A/B test instrumentation built in from day one so we measure the lift, not hope for it</li>
+</ul>
+<div class="rev-line"><strong>Outcome</strong>Two new revenue lines (email-captured Club buyers from /wealth-formula plus VSL-converted Club buyers from existing /wealth-club traffic) layered onto the existing direct-signup funnel. Conservative incremental lift compounds inside the funnel from week four onward, scaling further as Levers 02-04 ship.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 02<span class="month">Month 2</span></div>
+<div class="phase-content">
+<h3>Senior Tier Launch (Black Wealth Architects Cohort)</h3>
+<p style="margin-bottom:14px">Lever 02 introduces the $15K-$25K Black Wealth Architects Cohort, positioned as the senior tier above the Club. Application-only, capped at 6-8 verified-deployed-capital operators per intake, quarterly cadence. Sold first to Club graduates who have been investing for 12+ months and have $50K+ already deployed. The first cohort lands the largest single revenue line in the build.</p>
+<ul>
+<li>Black Wealth Architects Cohort positioning, sales page, and application flow built and live</li>
+<li>Application screening rubric calibrated to "Club graduate (or equivalent), 12+ months actively investing, $50K+ deployed, 5-10 year FIRE horizon"</li>
+<li>90-day post-event implementation programme structured (bi-weekly group calls plus direct strategic access)</li>
+<li>Outreach campaign to Club roster who've cleared 12+ months of active investing and want a senior tier</li>
+<li>First cohort dates locked at an East Coast US venue (Atlanta or DC), location confirmed once the cohort fills, run-of-show handled by the build team</li>
+<li>Two-day in-person intake, AV, catering, breakouts, plus a community-led peer architecture session</li>
+<li>Capstone deliverable each cohort member walks home with: a personal multi-account / multi-vehicle FIRE plan plus 90-day implementation runway</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>6-8 seats per cohort @ $15-$25K · 4 cohorts/year · Conservative incremental: ~$540-$800K/yr. Sells warm off the Club roster.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 03<span class="month">Month 3</span></div>
+<div class="phase-content">
+<h3>Paid Acquisition Layer On Top Of Organic</h3>
+<p style="margin-bottom:14px">By Lever 03 the funnel converters are live (Lever 01) and the senior tier is producing case studies and revenue (Lever 02). Now the Lever 03 paid layer compounds against a funnel that converts measurably better than it did 90 days ago. Meta retargeting and YouTube pre-roll primary against your own audiences. Podcast network buys for the Cohort tier specifically.</p>
+<ul>
+<li>Paid Meta retargeting against IG followers, masterclass attendees, and existing email list (warmest possible audiences)</li>
+<li>YouTube pre-roll against the same warm pool plus FIRE-adjacent and Black-women-finance lookalike audiences</li>
+<li>Podcast network sponsorships into the Cohort tier (Yo Quiero Dinero adjacency, BIPOC finance pods, FIRE-specific shows)</li>
+<li>Bank of 20-30 static and video ads written in your voice, shot in your existing studio aesthetic</li>
+<li>Daily creative iteration, weekly performance review, monthly budget reallocation</li>
+<li>UTM and pipeline attribution layered into the dashboard from Lever 01</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>Compounds Lever 01 lift. Conservative ROAS 3-5x on retargeting against IG follower / masterclass attendee audiences. Spend scales with measured conversion, not hope.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 04<span class="month">Month 4+</span></div>
+<div class="phase-content">
+<h3>Retention + Ascension Loop</h3>
+<p style="margin-bottom:14px">Lever 04 closes the loop. The Club alumni community produces recurring revenue, referrals seed Cohort intake, and the retention layer feeds back into Club renewals and Cohort applications. By month six the system runs on its own compound, with the build team in monitoring rather than build mode.</p>
+<ul>
+<li>Alumni community for Club graduates ($97-$197/mo) with monthly programming, peer accountability rooms, and direct access on a published cadence</li>
+<li>Referral and affiliate structure (you already run an affiliate programme inside the Club, this layer extends it to the senior cohort and the alumni tier)</li>
+<li>Repeat-buyer flow back into Cohort for alumni who've outgrown the Club curriculum</li>
+<li>Quarterly "state of the FIRE journey" content drop to the alumni community, repurposed publicly afterwards</li>
+<li>Lifecycle email infrastructure across Club, Cohort, alumni, and lapsed-member segments</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>Recurring monthly community at scale plus repeat-buyer revenue. Ramps month four onward, becomes the durability layer underneath the cohort revenue.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow">
+<div class="eyebrow reveal">Sample</div>
+<h2 class="reveal">A Day Inside The Black Wealth Architects Cohort</h2>
+<p class="section-sub reveal">Day 1 of the in-person intake. Day 2 covers private breakouts, peer portfolio reviews, and the 90-day implementation kickoff.</p>
+
+<div class="agenda-block reveal">
+<div class="agenda-item">
+<div class="agenda-time">9:00 AM</div>
+<div class="agenda-content">
+<h4>Open + The Frame</h4>
+<p>Why this room. Why the size. What every Architect ships home with by Sunday night. Each member introduces her current FIRE coordinate, her deployed capital, and the bottleneck she came here to clear.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">9:30 AM</div>
+<div class="agenda-content">
+<h4>The FIRE Architect Mindset</h4>
+<p>How a beginner-tier investing system shifts at the $50K-$500K coordinate, and what changes again as you cross from "investor" to "soft-launched into FIRE." Multi-account math, tax-advantaged sequencing, the difference between accumulating and architecting.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">11:00 AM</div>
+<div class="agenda-content">
+<h4>Live Portfolio Architecture Reviews</h4>
+<p>Each Architect brings her real account snapshot. The room and Mahi walk through the multi-vehicle plan: brokerage, retirement, real estate, alternative allocation. Most useful 90 minutes most investors spend in a year.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">1:30 PM</div>
+<div class="agenda-content">
+<h4>FIRE Pathway Selection At Your Coordinate</h4>
+<p>Lean FIRE, Coast FIRE, Fat FIRE, and the path-shaping decisions that compound between them. Allocation cadence, withdrawal sequencing, the patterns that don't survive contact with a 5-10 year horizon and the patterns that do.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">3:00 PM</div>
+<div class="agenda-content">
+<h4>The Career-Exit Architecture Session</h4>
+<p>The "leaving the survival-mode career" conversation, in detail. Income replacement math, runway calculations, the bridge years between deployed capital and work-optional. Lived from the medicine-exit playbook, applied to each Architect's situation.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">4:30 PM</div>
+<div class="agenda-content">
+<h4>Architect Roundtable</h4>
+<p>The room talks. No script. Each Architect brings the one decision she's stuck on right now. Mahi runs the room, the cohort surfaces the answers.</p>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-time">5:30 PM</div>
+<div class="agenda-content">
+<h4>Day 1 Wrap + 30-Day Action Plan</h4>
+<p>Each Architect drafts the 30-day plan tied to her current coordinate. Day 2 turns plans into shipped work.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Revenue Projection</div>
+<h2 class="reveal">What This Adds On Top Of What You Already Run</h2>
+<p class="section-sub reveal">Incremental year-one lift, layered on top of current Club and masterclass revenue. None of these numbers cannibalise existing income lines.</p>
+
+<div class="rev-table reveal">
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 01: Always-on lead magnet + VSL + segmented nurture</strong>Email-captured Club buyers from /wealth-formula plus VSL-converted Club buyers from existing /wealth-club traffic</div>
+<div class="rev-amount">~$180,000+</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 02: Black Wealth Architects Cohort</strong>4 cohorts/yr · 6 seats avg @ $20,000</div>
+<div class="rev-amount">$480,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Levers 03 + 04: Paid Layer + Alumni Community</strong>Ramps month 4-6 onward</div>
+<div class="rev-amount">upside</div>
+</div>
+<div class="rev-total">
+<div class="rev-total-label">Year-One Floor (Incremental)</div>
+<div class="rev-total-amount">~$660K</div>
+</div>
+<div class="rev-caveat"><strong>How we got here</strong>Conservative math: an always-on /wealth-formula landing page captures email at meaningfully higher rates than a single-purpose live-masterclass funnel, and a 6-10 min founder VSL on /wealth-club lifts cold-traffic Club conversion against the current text-only page. 6-seat first cohort sits at the lower end of the $15-$25K range. Real numbers calibrate against your actual funnel volume on the call.</div>
+</div>
+
+<div class="rev-note reveal">
+This is <strong>incremental on top of</strong> your existing Club and masterclass revenue, not a replacement of either. Lever 01 compounds your current funnel through better front-end conversion. The Black Wealth Architects Cohort is a tier you don't currently sell. The paid layer and alumni community are durability layers that ramp into year two.
+</div>
+
+<div class="rev-table premium-table reveal">
+<div class="premium-eyebrow">Premium-Only Ceiling</div>
+<p style="color:var(--muted);font-size:15px;margin-bottom:20px;max-width:none">Same plan, dialled up. Higher Lever 01 conversion lift, premium-tier Cohort pricing, paid layer running at scale by month six.</p>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 01 (premium lift)</strong>VSL conversion rate at the upper end · /wealth-formula email capture at scale · deeper Club attach rate</div>
+<div class="rev-amount">~$420,000+</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Black Wealth Architects Cohort (premium)</strong>4 cohorts/yr · 8 seats avg @ $25,000</div>
+<div class="rev-amount">$800,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Alumni Community + Paid Layer (mature)</strong>Months 6-12 ramp</div>
+<div class="rev-amount">$220,000+</div>
+</div>
+<div class="rev-total">
+<div class="rev-total-label">Year-One Ceiling (Incremental)</div>
+<div class="rev-total-amount">~$1.4M</div>
+</div>
+<div class="rev-caveat"><strong>How we got here</strong>Premium math: stronger VSL lift (better script, sharper segmentation), 8-seat cohort at the top of the $25K range, alumni community at 1,000-1,500 paying members by month 12. Real numbers calibrate to your actual conversion baselines on the call.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">The Picture</div>
+<h2 class="reveal">Two Versions Of December 2026</h2>
+<p class="section-sub reveal">Same starting point. Same brand. Different operating system underneath.</p>
+
+<div class="contrast-grid">
+<div class="contrast-card current reveal">
+<div class="contrast-tag">If Nothing Changes</div>
+<h3>Q4 2026, Status Quo</h3>
+<ul>
+<li>Wealth Club still selling steady on a text-only sales page, no founder VSL</li>
+<li>IG-to-Club traffic still bouncing without a video bridge</li>
+<li>Wealth Formula freebie still gated inside the live masterclass cycle</li>
+<li>No senior tier above the Club ($1,327/yr remains the ceiling)</li>
+<li>Club graduates still churning instead of ascending</li>
+<li>Newer FIRE-for-Black-womxn voices continuing to fill the white space above your tier</li>
+</ul>
+</div>
+<div class="contrast-card future reveal">
+<div class="contrast-tag">If We Build This</div>
+<h3>Q4 2026, System Live</h3>
+<ul>
+<li>Founder VSL on /wealth-club lifting cold-traffic conversion measurably</li>
+<li>Always-on /wealth-formula landing page capturing email at scale outside the masterclass cycle</li>
+<li>Segmented nurture cycling Club graduates into the Cohort and prospects into the Club</li>
+<li>Two Black Wealth Architects Cohorts already run, third sold</li>
+<li>Alumni community billing recurring revenue every month</li>
+<li>Year-one incremental in the $660K-$1.4M+ range, conservative</li>
+<li>The senior tier above every newer FIRE-for-Black-womxn programme is yours, productised</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">Who's Building This</div>
+<h2 class="reveal">Operator-Led, Agent-Powered</h2>
+<p class="section-sub reveal">Direct accountability through Andrei. Backed by the most current AI agent stack on the market and a UK production network. The build moves at agent-velocity, not agency-velocity.</p>
+
+<div class="proof-grid">
+<div class="proof-card reveal">
+<h3>Andrei Givero</h3>
+<div class="role">Founder · AG1 Consulting</div>
+<p>UK-based operator. Background is direct-response copy, paid media, and high-ticket coaching launches. Specialty contributions: founder VSL scripting and production, segmented email infrastructure, paid retargeting against warm audiences, senior-tier launch architecture for educators with established flagship programmes. Direct point of accountability through the build, the launch, and the first revenue cycle.</p>
+</div>
+<div class="proof-card reveal">
+<h3>The AG1 Stack</h3>
+<div class="role">10+ AI Agents · Production Network</div>
+<p>AG1 ships with the most current AI agent stack on the market: 10+ purpose-built agents pre-deployed across VSL drafting, ad creative iteration, segmented email sequencing, audience research, copy review, and dashboard monitoring. Plus a UK-based production, editing, and paid-media network for the work that needs human hands. What takes a hand-rolled agency a quarter takes the AG1 stack a month, with the same operator on every call.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow">
+<div class="eyebrow reveal">The Offer</div>
+<h2 class="reveal">Here's What Working Together Looks Like</h2>
+<p class="section-sub reveal">Scope is fixed. Everything ships in the first 90 days. No add-ons sold separately, no surprise line items, no scope creep.</p>
+
+<div class="offer-block reveal">
+<h3>Scope</h3>
+<p class="scope-intro">Everything below is in. No retainer until the system produces. We come in for a 90-day build, hand you a launched optimisation layer, and walk you through how to run it without us if you'd rather take it in-house from there.</p>
+<ul class="scope-list">
+<li>Lever 01 front-end build: dedicated /wealth-formula landing page, 6-10 minute founder VSL filmed and embedded on /wealth-club, segmented nurture infrastructure</li>
+<li>Lever 02 senior tier: Black Wealth Architects Cohort built, sales page live, first cohort sold off Club roster outreach</li>
+<li>Lever 03 paid layer: Meta + YouTube pre-roll + podcast sponsorships, 20-30 ad creatives in your voice, daily iteration</li>
+<li>Lever 04 retention loop: alumni community structure, referral architecture, repeat-buyer flows</li>
+<li>Application screening rubric and operator-fit scoring for the Cohort (verified-deployed-capital filter, 12-month investing minimum)</li>
+<li>Two-day in-person Cohort event production for the first intake (Atlanta or DC venue, AV, run-of-show)</li>
+<li>Conversion dashboard live from week one (cold-traffic conversion, /wealth-formula opt-in rate, Club attach rate, Cohort application rate, paid ROAS)</li>
+<li>Founder VSL script written against your voice from your IG archive, podcast appearances, and your own quotes before filming</li>
+<li>All copy and creative reviewed against your published anti-hustle, ease-led brand voice before publishing</li>
+<li>AG1's AI agent stack (10+ purpose-built agents) pre-deployed across the workflow: VSL drafting, ad iteration, email sequencing, audience research, copy review, dashboard monitoring</li>
+<li>Andrei on the calls through launch and the first full revenue cycle</li>
+</ul>
+<div class="price-note">Investment is set on the call once we agree the plan fits. No retainer until the system produces measurable lift.</div>
+</div>
+
+<div class="anti-hype reveal">
+<div class="anti-hype-eyebrow">What This Build Is Not</div>
+<ul class="anti-hype-list">
+<li>This is not a Club rebuild. The product works, we don't touch the curriculum or the price.</li>
+<li>This is not an IG content overhaul. Your voice and cadence stay where they are.</li>
+<li>This is not a "drop the ease-led, anti-hustle positioning" play. The positioning is the moat. We build around it.</li>
+<li>This is not a six-figure-per-month-overnight pitch. The numbers above are conservative and they take a year to compound.</li>
+</ul>
+<p>What this build does promise is <strong>a founder VSL on your /wealth-club page, an always-on /wealth-formula lead magnet, a senior Cohort tier sold first to your warmest Club roster, and a system you own end-to-end after 90 days</strong>. That's the floor. The ceiling and the durability layer ramp from there.</p>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container-narrow">
+<div class="eyebrow reveal">Questions</div>
+<h2 class="reveal">The Ones An Operator At Your Stage Asks</h2>
+<p class="section-sub reveal">Short, direct answers. The longer ones we cover on the call.</p>
+
+<div class="reveal">
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why would I run this with an outside operator instead of in-house?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Because the team you have is already running the business. The Club is fulfilling and selling. The masterclass cycle is shipping. The press circuit is producing warm traffic. Adding a 90-day VSL build, a dedicated lead-magnet page, a senior Cohort tier, and a paid acquisition layer on top of an already-loaded team is how those projects either get postponed by a year or get launched at half the quality. Outside operator is faster, cleaner, and exits when production hits steady state. We hand the system to your team after the launch cycle, not before.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much of my time does this need?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>One day to film the founder VSL. One day to film the Cohort positioning assets. Calendar holds for cohort delivery in Lever 02. The rest is build team work plus you reviewing the copy, creative, and pricing decisions before they ship. Most operators at your stage spend under 8 hours a month during the 90-day build, and under 2 hours a month after the system is in production.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Will the Black Wealth Architects Cohort cannibalise the Club?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>No. The Cohort and Club solve different problems. Club is bite-sized lessons, monthly workshops, and group coaching for women earlier in the investing journey. The Cohort is strategic operating-room access for women who already cleared the Club curriculum, have $50K+ deployed, and are 5-10 years from work-optional. Different deliverable, different audience, different buying motion. Most Cohort applicants will be Club graduates moving up the ladder, not net-new buyers choosing Cohort over Club. Where there's overlap, the Cohort is the explicit "post-Club" tier. It expands the ladder, it doesn't compete inside it.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does this work alongside the existing group coaching inside the Club?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Group coaching inside the Club is the live-workshop and step-on-stage Q&A format for general Club members at all stages. The Cohort is peer-room operating access with you for verified-deployed-capital members specifically. Different format, different price, different deliverable. The Cohort sits between the Club ($1,327/yr) and any future 1-on-1 advisory work on the ladder, capturing the operator who wants more than the Club but isn't a 1-on-1 advisory fit. Where applicable, Cohort graduates can elect into deeper 1-on-1 access afterwards, completing the ladder.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if my Club already covers some of what the Cohort would?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>There's overlap on some content (foundational investing, FIRE math, asset allocation), but the deliverable is different. Club is "we teach you the methodology, bite-sized." Cohort is "you've already deployed $50K+, traded the Club curriculum 12+ months, now we operate at peer-room scale, audit your live portfolio, and architect the multi-vehicle plan that takes you from investor to soft-launched into FIRE." Most Cohort attendees will have already passed through the Club and outgrown the curriculum. The overlap is feature, not bug. Cohort buys insider continuity for women who don't want to start over with another educator.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How quickly is there real revenue?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Lever 01 founder VSL on /wealth-club: first measurable conversion lift in week 4-6 once the page ships. /wealth-formula always-on landing page: measurable in week 2-3 once IG bio routes to it. Lever 02 first Cohort sells in month 2-3, runs in month 3-4. Lever 03 paid layer starts producing measurable ROAS by month 4. Lever 04 alumni community ramps from month 4 onward. Most of the year-one incremental lands in months 4-12, not month one.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if the Cohort doesn't fill?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>The Cohort is sized at 6-8 seats first, sold to existing Club graduates and verified-deployed members (the warmest list for this offer that exists). If the first intake under-fills (say, 4 confirmed instead of 6), we don't push it into a half-empty room. We pause, sharpen the positioning and the application screen, push the date by 30-45 days, and try again with the second wave of Club outreach plus any external warm sources we can verify. Build doesn't continue billing while the Cohort isn't running. If after a second attempt the audience isn't there at the modelled price, we restructure the tier or move the budget into Lever 03 paid acquisition.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if I want to stop after a Lever?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>You can stop at any Lever. After Lever 01 you own the /wealth-formula landing page, the Club founder VSL, and the segmented nurture as standalone lifts on your existing funnel. After Lever 02 you own the Cohort sales page, application flow, 90-day curriculum, and the first cohort revenue. After Lever 03 you own the paid acquisition system. Each Lever stands on its own as a fully shipped asset in case the rest stops being interesting to you.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why AG1 and not a larger agency?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Two reasons. First, the build is specific. Most agencies sell the same growth playbook to every client (more ads, more content, more funnels). The work here is precise: a founder VSL on /wealth-club, an always-on /wealth-formula lead magnet, a senior Cohort tier launched off Club graduates, a paid layer on top of an organic engine that already converts. Second, AG1 runs on the most current AI agent stack on the market: 10+ purpose-built agents pre-deployed across VSL drafting, ad creative iteration, segmented email sequencing, audience research, and copy review. The AG1 stack does in days what a 6-person hand-rolled agency does in weeks. You get the build velocity of a 10-person team with one direct point of accountability and no account-management layer between you and the work. If a larger agency is preferable after the call, that's a fair conversation. The plan above lands the same either way.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta-section reveal">
+<div class="eyebrow">Next Step</div>
+<h2>Twenty Minutes. Four Topics.<br>You Decide From There.</h2>
+<p style="margin-bottom:24px">Here's exactly what we cover on the call, in order.</p>
+<div class="call-agenda">
+<div class="call-agenda-item"><span class="call-agenda-num">01</span><span class="call-agenda-text">Which leak point we touch first, calibrated to your masterclass cadence and the Club renewal cycle.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">02</span><span class="call-agenda-text">Black Wealth Architects Cohort sizing, pricing tier, and which slice of the Club roster we'd target with the first intake outreach.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">03</span><span class="call-agenda-text">Timing, kickoff date, and what your time commitment actually looks like over the 90-day build.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">04</span><span class="call-agenda-text">What gets built, what stays in-house with your existing team, and what happens after the 90 days are up.</span></div>
+</div>
+<p style="margin-bottom:36px">The plan above is built around the funnel you already run. The numbers are conservative. The leak points are observable from outside. The only outstanding decision is whether the lift is worth a 20-minute conversation.</p>
+<a href="https://calendly.com/ag-copy/call-with-andrei" class="cta-primary" target="_blank">Book A Call</a>
+<div class="cta-sign">- Andrei | AG1 Consulting</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<p>Built by AG1 Consulting · This page was created exclusively for Mahlet Amaha · April 2026</p>
+</div>
+</footer>
+
+<a href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" class="floating-cta">Book A Call</a>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+</script>
+</body>
+</html>
